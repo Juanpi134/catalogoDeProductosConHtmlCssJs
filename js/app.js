@@ -11,6 +11,9 @@ const inputBusqueda = document.querySelector("#buscar-producto");
 const filtroCategoria = document.querySelector("#filtro-categoria");
 const ordenProductos = document.querySelector("#orden-productos");
 
+let terminoBusqueda = "";
+let categoriaSeleccionada = "";
+let criterioOrdenamiento = "nombre";
 
 //creacion del arreglo de productos
 const productos = [
@@ -68,3 +71,160 @@ function mostrarProductos(productos) {
 
     sinResultados.hidden = productos.length > 0;
 }
+
+
+mostrarProductos(productos);
+
+
+
+
+formularioBusqueda.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Obtener el texto ingresado.
+    // Buscar productos por nombre.
+    // Mostrar los resultados.
+
+
+    terminoBusqueda = inputBusqueda.value;
+
+    actualizarCatalogo();
+
+});
+
+
+
+
+filtroCategoria.addEventListener("change", function() {
+
+    // Obtener la categoría seleccionada.
+    // Filtrar los productos.
+    // Mostrar los resultados.
+
+     categoriaSeleccionada = filtroCategoria.value;
+
+    actualizarCatalogo();
+
+});
+
+
+
+
+ordenProductos.addEventListener("change", function() {
+
+    // Obtener el criterio seleccionado.
+    // Ordenar los productos.
+    // Mostrar los resultados.
+
+    criterioOrdenamiento = ordenProductos.value;
+
+    actualizarCatalogo();
+
+});
+
+
+// Buscar productos
+function buscarProductos(productos, termino) {
+
+    let resultados = [];
+
+    termino = termino.toLowerCase().trim();
+
+    for (let i = 0; i < productos.length; i++) {
+
+        let nombre = productos[i].nombre.toLowerCase();
+
+        if (nombre.includes(termino)) {
+            resultados.push(productos[i]);
+        }
+
+    }
+
+    return resultados;
+}
+
+
+
+// Filtrar por categoría
+function filtrarProductos(productos, categoria) {
+
+    let resultados = [];
+
+    for (let i = 0; i < productos.length; i++) {
+
+        if (categoria === "" || productos[i].categoria === categoria) {
+
+            resultados.push(productos[i]);
+
+        }
+
+    }
+
+    return resultados;
+}
+
+
+// Ordenar productos
+function ordenarProductos(productos, criterio) {
+
+    let resultados = [...productos];
+
+    for (let i = 0; i < resultados.length - 1; i++) {
+
+        for (let j = 0; j < resultados.length - 1 - i; j++) {
+
+            let intercambiar = false;
+
+            if (criterio === "nombre") {
+
+                if (resultados[j].nombre.toLowerCase() > resultados[j + 1].nombre.toLowerCase()) {
+                    intercambiar = true;
+                }
+
+            } else if (criterio === "precio-asc") {
+
+                if (resultados[j].precio > resultados[j + 1].precio) {
+                    intercambiar = true;
+                }
+
+            } else if (criterio === "precio-desc") {
+
+                if (resultados[j].precio < resultados[j + 1].precio) {
+                    intercambiar = true;
+                }
+
+            }
+
+            if (intercambiar) {
+
+                let auxiliar = resultados[j];
+
+                resultados[j] = resultados[j + 1];
+
+                resultados[j + 1] = auxiliar;
+
+            }
+
+        }
+
+    }
+
+    return resultados;
+}
+
+
+function actualizarCatalogo() {
+
+    productosFiltrados = buscarProductos(productos, terminoBusqueda);
+
+    productosFiltrados = filtrarProductos(productosFiltrados, categoriaSeleccionada);
+
+    productosFiltrados = ordenarProductos(productosFiltrados, criterioOrdenamiento);
+
+    mostrarProductos(productosFiltrados);
+
+}
+
+
+actualizarCatalogo();
