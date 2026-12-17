@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo de productos</title>
+</head>
+
+<body>
+    <!-- HEADER  -->
+    <header>
+        <nav>
+            <a href="#" class="logo">STORE</a>
+
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Productos</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- MAIN -->
+    <main>
+
+        <section class="catalogo">
+            <div class="catalogo-header">
+                <h1>Catálogo de productos</h1>
+                <p>Encontrá los productos que estás buscando.</p>
+            </div>
+
+            <!-- Buscador -->
+
+            <form id="busqueda-form">
+                <input type="search" id="buscar-producto" placeholder="Buscar productos...">
+                <button type="submit">Buscar</button>
+            </form>
+
+
+            <div class="catalogo-contenido">
+
+                <aside class="filtros">
+                    <h2>Filtros</h2>
+
+                    <label for="filtro-categoria">Categoría</label>
+                    <select id="filtro-categoria">
+                        <option value="">Todas</option>
+                        <option value="Perifericos">Periféricos</option>
+                        <option value="Monitores">Monitores</option>
+                        <option value="Accesorios">Accesorios</option>
+                    </select>
+
+
+
+                    <label for="orden-productos">Ordenar por</label>
+                    <select id="orden-productos">
+                        <option value="nombre">Nombre</option>
+                        <option value="precio-asc">Menor precio</option>
+                        <option value="precio-desc">Mayor precio</option>
+                    </select>
+                </aside>
+
+
+
+                <section class="productos">
+
+                    <div class="productos-header">
+                        <h2>Productos disponibles</h2>
+                        <span id="contador-productos">0 productos</span>
+                    </div>
+
+                    <div id="productos-lista" class="productos-grid">
+
+                    </div>
+
+                    <p id="sin-resultados" hidden>
+                        No se encontraron productos.
+                    </p>
+
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <script src="./js/app.js"></script>
+</body>
+
+</html>
