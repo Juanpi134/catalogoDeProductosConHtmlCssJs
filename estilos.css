@@ -78,3 +78,33 @@ main {
     color: #64748b;
     margin: 0;
 }
+
+
+
+#busqueda-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+
+
+#busqueda-form input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+
+
+#busqueda-form button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
