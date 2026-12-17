@@ -53,3 +53,28 @@ main {
     margin: 0 auto;
     padding: 40px 20px;
 }
+
+
+.catalogo {
+    width: 100%;
+}
+
+
+.catalogo-header {
+    margin-bottom: 30px;
+}
+
+
+
+.catalogo-header h1 {
+    font-size: 32px;
+    color: #172033;
+    margin: 0 0 10px;
+}
+
+
+.catalogo-header p {
+    font-size: 16px;
+    color: #64748b;
+    margin: 0;
+}
