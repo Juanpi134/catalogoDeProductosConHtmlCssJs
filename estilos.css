@@ -108,3 +108,24 @@ main {
     font-size: 16px;
     cursor: pointer;
 }
+
+
+
+.catalogo-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+
+.filtros {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+
+.productos {
+    flex: 1;
+    min-width: 0;
+}
