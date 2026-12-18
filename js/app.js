@@ -47,31 +47,56 @@ function mostrarProductos(productos) {
 
     productosLista.innerHTML = "";
 
-    productos.forEach(function(producto) {
+    for (let i = 0; i < productos.length; i++) {
 
-        const tarjeta = document.createElement("article");
+        let producto = productos[i];
 
+        // Crear tarjeta
+        let tarjeta = document.createElement("article");
         tarjeta.classList.add("producto-card");
 
-        tarjeta.innerHTML = `
-            <img src="${producto.imagen}" alt="${producto.nombre}">
+        // Crear imagen
+        let imagen = document.createElement("img");
+        imagen.setAttribute("src", producto.imagen);
+        imagen.setAttribute("alt", producto.nombre);
 
-            <div class="producto-info">
-                <h3>${producto.nombre}</h3>
-                <p>${producto.categoria}</p>
-                <span>$${producto.precio}</span>
-            </div>
-        `;
+        // Crear contenedor de información
+        let informacion = document.createElement("div");
+        informacion.classList.add("producto-info");
 
+        // Crear nombre
+        let nombre = document.createElement("h3");
+        nombre.textContent = producto.nombre;
+
+        // Crear categoría
+        let categoria = document.createElement("p");
+        categoria.textContent = producto.categoria;
+
+        // Crear precio
+        let precio = document.createElement("span");
+        precio.textContent = `$${producto.precio}`;
+
+        // Construir tarjeta
+        informacion.appendChild(nombre);
+        informacion.appendChild(categoria);
+        informacion.appendChild(precio);
+
+        tarjeta.appendChild(imagen);
+        tarjeta.appendChild(informacion);
+
+        // Incorporar tarjeta al catálogo
         productosLista.appendChild(tarjeta);
 
-    });
+    }
 
-    contadorProductos.textContent = `${productos.length} productos`;
+    if (productos.length === 1) {
+        contadorProductos.textContent = "1 producto";
+    } else {
+        contadorProductos.textContent = `${productos.length} productos`;
+    }
 
     sinResultados.hidden = productos.length > 0;
 }
-
 
 mostrarProductos(productos);
 
