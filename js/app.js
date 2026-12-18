@@ -86,6 +86,13 @@ function mostrarProductos(productos) {
         let precio = document.createElement("span");
         precio.textContent = `$${producto.precio}`;
 
+        //creamos el boton editar
+        let botonEditar = document.createElement("button");
+
+        botonEditar.textContent = "Editar";
+        botonEditar.classList.add("btn-editar");
+        botonEditar.setAttribute("data-id", producto.id);
+
         // Construir tarjeta
         informacion.appendChild(nombre);
         informacion.appendChild(categoria);
@@ -96,6 +103,7 @@ function mostrarProductos(productos) {
 
         // Incorporar tarjeta al catálogo
         productosLista.appendChild(tarjeta);
+        informacion.appendChild(botonEditar);
 
     }
 
@@ -110,6 +118,110 @@ function mostrarProductos(productos) {
 
 mostrarProductos(productos);
 
+
+productosLista.addEventListener("click", function(event) {
+
+    if (event.target.classList.contains("btn-editar")) {
+
+        let id = Number(event.target.dataset.id);
+
+        cargarProductoParaEditar(id);
+    }
+
+});
+
+
+
+function cargarProductoParaEditar(id) {
+
+    for (let i = 0; i < productos.length; i++) {
+
+        if (productos[i].id === id) {
+
+            let producto = productos[i];
+
+            nombreProducto.value = producto.nombre;
+            categoriaProducto.value = producto.categoria;
+            precioProducto.value = producto.precio;
+            imagenProducto.value = producto.imagen;
+
+            productoEnEdicionId = producto.id;
+
+            formularioProducto.querySelector("button[type='submit']").textContent = "Guardar cambios";
+
+            mensajeFormulario.textContent = "Modificando producto.";
+
+            break;
+        }
+    }
+}
+
+
+// Formulario para registrar o modificar
+formularioProducto.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let nombre = nombreProducto.value.trim();
+    let categoria = categoriaProducto.value;
+    let precio = Number(precioProducto.value);
+    let imagen = imagenProducto.value.trim();
+
+    // Validaciones
+    if (nombre === "" || categoria === "" || precio <= 0 || imagen === "") {
+
+        mensajeFormulario.textContent = "Completá todos los campos correctamente.";
+
+        return;
+    }
+
+    // Determinar si registramos o modificamos
+    if (productoEnEdicionId !== null) {
+
+        // MODIFICAR PRODUCTO
+        for (let i = 0; i < productos.length; i++) {
+
+            if (productos[i].id === productoEnEdicionId) {
+
+                productos[i].nombre = nombre;
+                productos[i].categoria = categoria;
+                productos[i].precio = precio;
+                productos[i].imagen = imagen;
+
+                break;
+            }
+        }
+
+        mensajeFormulario.textContent = "Producto modificado correctamente.";
+
+    } else {
+
+        // REGISTRAR PRODUCTO
+        let nuevoProducto = {
+            id: obtenerNuevoId(),
+            nombre: nombre,
+            categoria: categoria,
+            precio: precio,
+            imagen: imagen
+        };
+
+        productos.push(nuevoProducto);
+
+        mensajeFormulario.textContent = "Producto registrado correctamente.";
+    }
+
+    // Actualizar la interfaz
+    actualizarCatalogo();
+
+    // Limpiar el formulario
+    formularioProducto.reset();
+
+    // Restablecer el estado
+    productoEnEdicionId = null;
+
+    formularioProducto.querySelector("button[type='submit']").textContent = "Registrar producto";
+
+});
 
 
 
@@ -269,15 +381,7 @@ formularioProducto.addEventListener("submit", function (event) {
         return;
     }
     // Construir el producto.
-    let nuevoId = 1;
-
-    for (let i = 0; i < productos.length; i++) {
-
-        if (productos[i].id >= nuevoId) {
-            nuevoId = productos[i].id + 1;
-        }
-
-    }
+    let nuevoId = obtenerNuevoId();
 
     let nuevoProducto = {
         id: nuevoId,
@@ -295,6 +399,24 @@ formularioProducto.addEventListener("submit", function (event) {
 
     mensajeFormulario.textContent = "Producto registrado correctamente.";
 });
+
+
+
+function obtenerNuevoId() {
+
+    let nuevoId = 1;
+
+    for (let i = 0; i < productos.length; i++) {
+
+        if (productos[i].id >= nuevoId) {
+            nuevoId = productos[i].id + 1;
+        }
+
+    }
+
+    return nuevoId;
+}
+
 
 function actualizarCatalogo() {
 
