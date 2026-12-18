@@ -11,6 +11,16 @@ const inputBusqueda = document.querySelector("#buscar-producto");
 const filtroCategoria = document.querySelector("#filtro-categoria");
 const ordenProductos = document.querySelector("#orden-productos");
 
+const formularioProducto = document.querySelector("#producto-form");
+
+const nombreProducto = document.querySelector("#nombre-producto");
+const categoriaProducto = document.querySelector("#categoria-producto");
+const precioProducto = document.querySelector("#precio-producto");
+const imagenProducto = document.querySelector("#imagen-producto");
+
+const mensajeFormulario = document.querySelector("#mensaje-formulario");
+
+
 let terminoBusqueda = "";
 let categoriaSeleccionada = "";
 let criterioOrdenamiento = "nombre";
@@ -103,7 +113,7 @@ mostrarProductos(productos);
 
 
 
-formularioBusqueda.addEventListener("submit", function(event) {
+formularioBusqueda.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
@@ -121,13 +131,13 @@ formularioBusqueda.addEventListener("submit", function(event) {
 
 
 
-filtroCategoria.addEventListener("change", function() {
+filtroCategoria.addEventListener("change", function () {
 
     // Obtener la categoría seleccionada.
     // Filtrar los productos.
     // Mostrar los resultados.
 
-     categoriaSeleccionada = filtroCategoria.value;
+    categoriaSeleccionada = filtroCategoria.value;
 
     actualizarCatalogo();
 
@@ -136,7 +146,7 @@ filtroCategoria.addEventListener("change", function() {
 
 
 
-ordenProductos.addEventListener("change", function() {
+ordenProductos.addEventListener("change", function () {
 
     // Obtener el criterio seleccionado.
     // Ordenar los productos.
@@ -239,6 +249,53 @@ function ordenarProductos(productos, criterio) {
 }
 
 
+formularioProducto.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    // Obtener los valores del formulario.
+    let nombre = nombreProducto.value.trim();
+
+    let categoria = categoriaProducto.value;
+
+    let precio = Number(precioProducto.value);
+
+    let imagen = imagenProducto.value.trim();
+    // Validar los datos.
+    if (nombre === "" || categoria === "" || imagen === "" || precio < 0 || !Number.isFinite(precio) || precioProducto.value.trim() === "") {
+
+        mensajeFormulario.textContent = "Completá correctamente todos los campos.";
+
+        return;
+    }
+    // Construir el producto.
+    let nuevoId = 1;
+
+    for (let i = 0; i < productos.length; i++) {
+
+        if (productos[i].id >= nuevoId) {
+            nuevoId = productos[i].id + 1;
+        }
+
+    }
+
+    let nuevoProducto = {
+        id: nuevoId,
+        nombre: nombre,
+        categoria: categoria,
+        precio: precio,
+        imagen: imagen
+    };
+    // Incorporar el producto a la colección.
+    productos.push(nuevoProducto);
+    // Actualizar el catálogo.
+    actualizarCatalogo();
+
+    formularioProducto.reset();
+
+    mensajeFormulario.textContent = "Producto registrado correctamente.";
+});
+
 function actualizarCatalogo() {
 
     productosFiltrados = buscarProductos(productos, terminoBusqueda);
@@ -253,3 +310,6 @@ function actualizarCatalogo() {
 
 
 actualizarCatalogo();
+
+
+
